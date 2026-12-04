@@ -19,3 +19,11 @@ Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android 
 | 3.6 | Ringkasan File Lokal (.pdf / .txt) | Tidak di backend (penyimpanan lokal perangkat, dikerjakan di Mobile Repository) |
 | 3.7 | Profil Pengguna, Keamanan & Preferensi | Belum dikerjakan |
 | 3.8 | Pembaruan Konten Real-Time (WebSocket) | Belum dikerjakan |
+
+## Progress Mingguan
+
+### Minggu 1 (30 November – 6 Desember 2026)
+
+| Pekerjaan | Commit |
+|---|---|
+| Menambahkan README berisi deskripsi proyek dan status fitur | [e5d304d](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e5d304d) |
