@@ -1,0 +1,21 @@
+# RuangPasar API
+
+API Repository Project Akhir PAM 2026, NIM 0234.
+
+Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android RuangPasar. RuangPasar adalah aplikasi mobile Android bertema Keuangan yang berfokus pada literasi pasar modal dan aset digital bagi mahasiswa dan investor pemula di Indonesia.
+
+- Mobile Repository (aplikasi Android): https://github.com/Ikhlas234/0234_RuangPasar
+- Dokumen SRS: https://github.com/Ikhlas234/0234_RuangPasar/blob/main/docs/RuangPasar_SRS_0234.pdf (versi 0.2)
+
+## Status Fitur
+
+| No | Fitur (SRS) | Status |
+|---|---|---|
+| 3.1 | Autentikasi JWT, Google Sign-In & Otorisasi Peran | Belum dikerjakan |
+| 3.2 | Manajemen Berita Pasar (Beranda & Jelajahi) | Belum dikerjakan |
+| 3.3 | Manajemen Jurnal Analisis & Intel Pasar | Belum dikerjakan |
+| 3.4 | Koleksi Bookmark & Catatan Belajar | Belum dikerjakan |
+| 3.5 | Asisten Alya AI & Riwayat Analisis | Belum dikerjakan |
+| 3.6 | Ringkasan File Lokal (.pdf / .txt) | Tidak di backend (penyimpanan lokal perangkat, dikerjakan di Mobile Repository) |
+| 3.7 | Profil Pengguna, Keamanan & Preferensi | Belum dikerjakan |
+| 3.8 | Pembaruan Konten Real-Time (WebSocket) | Belum dikerjakan |
