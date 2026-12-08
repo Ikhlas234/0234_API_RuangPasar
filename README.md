@@ -27,3 +27,9 @@ Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android 
 | Pekerjaan | Commit |
 |---|---|
 | Menambahkan README berisi deskripsi proyek dan status fitur | [e5d304d](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e5d304d) |
+
+### Minggu 2 (7 – 13 Desember 2026)
+
+| Pekerjaan | Commit |
+|---|---|
+| Tambah skema database dan data awal (schema.sql dan seed.sql) | [e6815e4](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e6815e4) |
