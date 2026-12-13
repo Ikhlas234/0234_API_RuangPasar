@@ -3,6 +3,8 @@
 const express = require('express');
 const helmet = require('helmet');
 const { cekKoneksi } = require('./config/db');
+const { gagal } = require('./utils/respon');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,7 +13,21 @@ app.use(helmet());
 app.use(express.json());
 
 const apiRouter = express.Router();
+apiRouter.use('/auth', authRoutes);
 app.use('/api', apiRouter);
+
+// Alamat yang tidak ada dibalas 404 dengan amplop respons yang sama (SRS 4.4).
+app.use((req, res) => gagal(res, 404, 'Endpoint tidak ditemukan'));
+
+// Penangan error terakhir: detail error hanya dicatat di terminal, tidak dikirim ke aplikasi.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return gagal(res, 400, 'Format JSON tidak valid');
+  }
+  console.error(err);
+  return gagal(res, 500, 'Terjadi kesalahan pada server');
+});
 
 app.listen(PORT, async () => {
   console.log(`Server RuangPasar berjalan di http://localhost:${PORT}/api`);
