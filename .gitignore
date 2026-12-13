@@ -1,0 +1,5 @@
+# Library hasil npm install
+node_modules/
+
+# Rahasia server: DATABASE_URL, JWT secret, API key (SRS 5.3)
+.env
