@@ -7,6 +7,22 @@ Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android 
 - Mobile Repository (aplikasi Android): https://github.com/Ikhlas234/0234_RuangPasar
 - Dokumen SRS: https://github.com/Ikhlas234/0234_RuangPasar/blob/main/docs/RuangPasar_SRS_0234.pdf (versi 0.2)
 
+## Cara Menjalankan
+
+Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
+
+1. Jalankan `schema.sql`, lalu `seed.sql`, di SQL editor database (cukup sekali).
+2. Pasang library:
+   ```
+   npm install
+   ```
+3. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL` dengan connection string database. File `.env` tidak ikut di-push.
+4. Jalankan server:
+   ```
+   npm start
+   ```
+   Server berjalan di `http://localhost:3000/api`.
+
 ## Status Fitur
 
 | No | Fitur (SRS) | Status |
@@ -33,3 +49,4 @@ Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android 
 | Pekerjaan | Commit |
 |---|---|
 | Tambah skema database dan data awal (schema.sql dan seed.sql) | [e6815e4](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e6815e4) |
+| Tambah kerangka backend Express dan koneksi database PostgreSQL cloud | [205509b](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/205509b) |
