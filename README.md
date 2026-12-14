@@ -33,7 +33,7 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | 3.4 | Koleksi Bookmark & Catatan Belajar | Belum dikerjakan |
 | 3.5 | Asisten Alya AI & Riwayat Analisis | Belum dikerjakan |
 | 3.6 | Ringkasan File Lokal (.pdf / .txt) | Tidak di backend (penyimpanan lokal perangkat, dikerjakan di Mobile Repository) |
-| 3.7 | Profil Pengguna, Keamanan & Preferensi | Belum dikerjakan |
+| 3.7 | Profil Pengguna, Keamanan & Preferensi | Backend selesai (4 endpoint /api/users/me: lihat profil, ubah profil, ubah kata sandi, hapus akun); preferensi disimpan di perangkat (Mobile Repository) |
 | 3.8 | Pembaruan Konten Real-Time (WebSocket) | Belum dikerjakan |
 
 ## Progress Mingguan
@@ -51,3 +51,9 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | Tambah skema database dan data awal (schema.sql dan seed.sql) | [e6815e4](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e6815e4) |
 | Tambah kerangka backend Express dan koneksi database PostgreSQL cloud | [205509b](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/205509b) |
 | Tambah autentikasi JWT (register, login, login Google, refresh, logout) dan otorisasi peran | [39a625b](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/39a625b) |
+
+### Minggu 3 (14 – 20 Desember 2026)
+
+| Pekerjaan | Commit |
+|---|---|
+| Tambah endpoint profil pengguna /users/me (lihat, ubah profil, ubah kata sandi, hapus akun) | [e3fe696](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e3fe696) |
