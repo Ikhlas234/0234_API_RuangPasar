@@ -167,4 +167,4 @@ async function logout(req, res) {
   return sukses(res, 200, 'Logout berhasil');
 }
 
-module.exports = { register, login, google, refresh, logout, formatUser };
+module.exports = { register, login, google, refresh, logout, formatUser, SALT_ROUNDS };

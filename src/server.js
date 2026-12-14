@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const { cekKoneksi } = require('./config/db');
 const { gagal } = require('./utils/respon');
 const authRoutes = require('./routes/auth');
+const usersRoutes = require('./routes/users');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +15,7 @@ app.use(express.json());
 
 const apiRouter = express.Router();
 apiRouter.use('/auth', authRoutes);
+apiRouter.use('/users', usersRoutes);
 app.use('/api', apiRouter);
 
 // Alamat yang tidak ada dibalas 404 dengan amplop respons yang sama (SRS 4.4).
