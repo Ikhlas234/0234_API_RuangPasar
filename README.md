@@ -27,7 +27,7 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 
 | No | Fitur (SRS) | Status |
 |---|---|---|
-| 3.1 | Autentikasi JWT, Google Sign-In & Otorisasi Peran | Backend selesai (5 endpoint /api/auth, verifyJWT, requireRole); login Google belum diuji dengan akun Google asli |
+| 3.1 | Autentikasi JWT, Google Sign-In & Otorisasi Peran | Backend selesai (5 endpoint /api/auth, verifyJWT, requireRole); login Google sudah diuji dengan akun Google asli dari aplikasi Android |
 | 3.2 | Manajemen Berita Pasar (Beranda & Jelajahi) | Backend selesai (5 endpoint /api/news: daftar, cari, filter, detail, tulis/ubah/hapus khusus ADMIN); siaran real-time menyusul di 3.8 |
 | 3.3 | Manajemen Jurnal Analisis & Intel Pasar | Backend selesai (5 endpoint /api/journals: daftar, cari, filter, detail, tulis/ubah/hapus khusus ADMIN, edisi Pagi/Siang/Sore); siaran real-time menyusul di 3.8 |
 | 3.4 | Koleksi Bookmark & Catatan Belajar | Belum dikerjakan |
