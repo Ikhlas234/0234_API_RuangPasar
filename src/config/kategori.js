@@ -1,6 +1,7 @@
 // Kode kategori dari SRS Tabel B.3.
-// Kategori yang boleh dipilih sebagai minat pengguna (kolom "Dipakai Pada" berisi Minat).
-const KATEGORI_MINAT = [
+// Kategori berita: kolom "Dipakai Pada" berisi Berita. Ketujuh kode ini juga dipakai sebagai minat
+// pengguna (REQ-3: pilihan minat disamakan dengan 7 kategori berita).
+const KATEGORI_BERITA = [
   'SAHAM_IDX',
   'KRIPTO_WEB3',
   'REKSADANA',
@@ -10,4 +11,6 @@ const KATEGORI_MINAT = [
   'EDUKASI',
 ];
 
-module.exports = { KATEGORI_MINAT };
+const KATEGORI_MINAT = KATEGORI_BERITA;
+
+module.exports = { KATEGORI_BERITA, KATEGORI_MINAT };

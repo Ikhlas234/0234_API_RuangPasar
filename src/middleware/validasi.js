@@ -40,6 +40,17 @@ function cekMinat() {
   ];
 }
 
+// id di alamat (misalnya /news/:id) harus bilangan bulat positif. Selain itu dianggap tidak ada (404),
+// supaya teks atau angka yang terlalu besar tidak sampai ke database.
+function cekIdAlamat(pesan404) {
+  return (req, res, next) => {
+    if (!/^[1-9][0-9]{0,17}$/.test(req.params.id)) {
+      return gagal(res, 404, pesan404);
+    }
+    return next();
+  };
+}
+
 function cekValidasi(req, res, next) {
   const hasil = validationResult(req);
   if (hasil.isEmpty()) return next();
@@ -49,4 +60,4 @@ function cekValidasi(req, res, next) {
   return gagal(res, 400, 'Data yang dikirim tidak valid', errors);
 }
 
-module.exports = { teks, cekNama, cekKataSandi, cekMinat, cekValidasi };
+module.exports = { teks, cekNama, cekKataSandi, cekMinat, cekIdAlamat, cekValidasi };
