@@ -28,7 +28,7 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | No | Fitur (SRS) | Status |
 |---|---|---|
 | 3.1 | Autentikasi JWT, Google Sign-In & Otorisasi Peran | Backend selesai (5 endpoint /api/auth, verifyJWT, requireRole); login Google belum diuji dengan akun Google asli |
-| 3.2 | Manajemen Berita Pasar (Beranda & Jelajahi) | Belum dikerjakan |
+| 3.2 | Manajemen Berita Pasar (Beranda & Jelajahi) | Backend selesai (5 endpoint /api/news: daftar, cari, filter, detail, tulis/ubah/hapus khusus ADMIN); siaran real-time menyusul di 3.8 |
 | 3.3 | Manajemen Jurnal Analisis & Intel Pasar | Belum dikerjakan |
 | 3.4 | Koleksi Bookmark & Catatan Belajar | Belum dikerjakan |
 | 3.5 | Asisten Alya AI & Riwayat Analisis | Belum dikerjakan |
@@ -57,3 +57,4 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | Pekerjaan | Commit |
 |---|---|
 | Tambah endpoint profil pengguna /users/me (lihat, ubah profil, ubah kata sandi, hapus akun) | [e3fe696](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e3fe696) |
+| Tambah endpoint berita pasar /news (daftar, pencarian, filter, detail, tulis/ubah/hapus khusus ADMIN) | [f48cde1](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f48cde1) |
