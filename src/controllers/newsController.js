@@ -1,26 +1,9 @@
 // Logika 5 endpoint Berita Pasar (SRS 3.2, Tabel 4.2).
 const { pool } = require('../config/db');
 const { sukses, gagal } = require('../utils/respon');
+const { hitungMenitBaca, polaCari, kosongJadiNull, urutan } = require('../utils/konten');
 
 const TIDAK_ADA = 'Berita tidak ditemukan';
-
-// REQ-15: tiga pilihan urutan. Nilainya dipetakan ke ORDER BY yang tetap, bukan disusun dari input.
-const URUTAN = {
-  terbaru: 'n.created_at DESC, n.id_news DESC',
-  terlama: 'n.created_at ASC, n.id_news ASC',
-  tersingkat: 'n.read_minutes ASC, n.created_at DESC, n.id_news DESC',
-};
-
-// REQ-23: read_minutes = pembulatan ke atas (jumlah kata isi / 200).
-function hitungMenitBaca(content) {
-  const kata = content.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.ceil(kata / 200));
-}
-
-// Tanda % dan _ punya arti khusus di ILIKE. Diberi tanda \ supaya dicari sebagai huruf biasa.
-function polaCari(q) {
-  return `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
-}
 
 // Kartu berita di daftar (REQ-17, REQ-19): tanpa isi lengkap.
 function formatKartu(r) {
@@ -65,7 +48,6 @@ async function ambilDetail(idNews, idUser) {
 // Nilai form dari body yang sudah lolos validasi (REQ-22). Kolom lain seperti created_by,
 // read_minutes, atau id_news yang ikut dikirim diabaikan (REQ-23).
 function nilaiForm(body) {
-  const kosongJadiNull = (v) => (v === undefined || v === null || v === '' ? null : v);
   return [
     body.title,
     body.category,
@@ -119,7 +101,7 @@ async function daftar(req, res) {
        FROM ${sumber}
        LEFT JOIN bookmarks b ON b.news_id = n.id_news AND b.user_id = saya.id_user
        ${where}
-      ORDER BY ${URUTAN[sort]}
+      ORDER BY ${urutan(sort, 'n', 'id_news')}
       LIMIT $${nilai.length - 1} OFFSET $${nilai.length}`,
     nilai
   );

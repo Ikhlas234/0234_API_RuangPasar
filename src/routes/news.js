@@ -1,46 +1,30 @@
 // Rute /api/news (SRS Tabel 4.2). Membaca untuk USER dan ADMIN; menulis khusus ADMIN (REQ-22, REQ-24).
 const express = require('express');
-const { body, query } = require('express-validator');
+const { body } = require('express-validator');
 const news = require('../controllers/newsController');
 const { verifyJWT, requireRole } = require('../middleware/auth');
-const { teks, cekIdAlamat, cekValidasi } = require('../middleware/validasi');
+const {
+  teks,
+  teksQuery,
+  teksOpsional,
+  aturanDaftarKonten,
+  cekIdAlamat,
+  cekValidasi,
+} = require('../middleware/validasi');
 const { tangani } = require('../utils/respon');
+const { PILIHAN_SORT } = require('../utils/konten');
 const { KATEGORI_BERITA } = require('../config/kategori');
 
 const router = express.Router();
 router.use(verifyJWT);
 
-// Parameter alamat wajib satu teks. ?q=a&q=b (menjadi array) ditolak.
-function teksQuery(field) {
-  return query(field)
-    .optional()
-    .custom((v) => typeof v === 'string')
-    .withMessage(`${field} harus berupa satu nilai teks`)
-    .bail();
-}
-
 // REQ-15, REQ-16, REQ-18, REQ-19, REQ-68
 const aturanDaftar = [
-  teksQuery('q').trim(),
-  teksQuery('category').isIn(KATEGORI_BERITA).withMessage('Kategori tidak dikenal'),
-  teksQuery('sort').isIn(['terbaru', 'terlama', 'tersingkat']).withMessage('sort harus terbaru, terlama, atau tersingkat'),
+  ...aturanDaftarKonten(KATEGORI_BERITA, PILIHAN_SORT),
   teksQuery('for_you').isIn(['true', 'false']).withMessage('for_you harus true atau false'),
-  teksQuery('since').isISO8601({ strict: true }).withMessage('since harus berupa waktu ISO 8601'),
-  // Batas atas 2147483647 (INTEGER PostgreSQL) hanya supaya angka raksasa tidak membuat query error.
-  teksQuery('page').isInt({ min: 1, max: 2147483647 }).withMessage('page harus bilangan bulat mulai 1'),
-  teksQuery('limit').isInt({ min: 1, max: 2147483647 }).withMessage('limit harus bilangan bulat mulai 1'),
 ];
 
-// Kolom opsional: tidak dikirim, null, atau teks kosong dianggap kosong.
-function teksOpsional(field, label) {
-  return body(field)
-    .optional({ values: 'falsy' })
-    .custom((v) => typeof v === 'string')
-    .withMessage(`${label} harus berupa teks`)
-    .bail()
-    .trim();
-}
-
+// REQ-22: URL harus http atau https.
 function cekUrl(field, label) {
   return teksOpsional(field, label)
     .isLength({ max: 500 })

@@ -1,5 +1,5 @@
 // Aturan validasi yang dipakai bersama, dan pengumpul hasilnya menjadi errors: [{ field, message }] (SRS 4.4).
-const { body, validationResult } = require('express-validator');
+const { body, query, validationResult } = require('express-validator');
 const { gagal } = require('../utils/respon');
 const { KATEGORI_MINAT } = require('../config/kategori');
 
@@ -40,6 +40,38 @@ function cekMinat() {
   ];
 }
 
+// Parameter alamat (?q=...) wajib satu teks. ?q=a&q=b (menjadi array) ditolak.
+function teksQuery(field) {
+  return query(field)
+    .optional()
+    .custom((v) => typeof v === 'string')
+    .withMessage(`${field} harus berupa satu nilai teks`)
+    .bail();
+}
+
+// Kolom body opsional: tidak dikirim, null, atau teks kosong dianggap kosong.
+function teksOpsional(field, label) {
+  return body(field)
+    .optional({ values: 'falsy' })
+    .custom((v) => typeof v === 'string')
+    .withMessage(`${label} harus berupa teks`)
+    .bail()
+    .trim();
+}
+
+// Parameter daftar yang sama untuk /news dan /journals (REQ-15, REQ-18, REQ-19, REQ-29, REQ-30).
+// Batas atas 2147483647 (INTEGER PostgreSQL) hanya supaya angka raksasa tidak membuat query error.
+function aturanDaftarKonten(kategori, pilihanSort) {
+  return [
+    teksQuery('q').trim(),
+    teksQuery('category').isIn(kategori).withMessage('Kategori tidak dikenal'),
+    teksQuery('sort').isIn(pilihanSort).withMessage('sort harus terbaru, terlama, atau tersingkat'),
+    teksQuery('since').isISO8601({ strict: true }).withMessage('since harus berupa waktu ISO 8601'),
+    teksQuery('page').isInt({ min: 1, max: 2147483647 }).withMessage('page harus bilangan bulat mulai 1'),
+    teksQuery('limit').isInt({ min: 1, max: 2147483647 }).withMessage('limit harus bilangan bulat mulai 1'),
+  ];
+}
+
 // id di alamat (misalnya /news/:id) harus bilangan bulat positif. Selain itu dianggap tidak ada (404),
 // supaya teks atau angka yang terlalu besar tidak sampai ke database.
 function cekIdAlamat(pesan404) {
@@ -60,4 +92,14 @@ function cekValidasi(req, res, next) {
   return gagal(res, 400, 'Data yang dikirim tidak valid', errors);
 }
 
-module.exports = { teks, cekNama, cekKataSandi, cekMinat, cekIdAlamat, cekValidasi };
+module.exports = {
+  teks,
+  teksQuery,
+  teksOpsional,
+  cekNama,
+  cekKataSandi,
+  cekMinat,
+  aturanDaftarKonten,
+  cekIdAlamat,
+  cekValidasi,
+};
