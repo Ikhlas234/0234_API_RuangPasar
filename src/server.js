@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const usersRoutes = require('./routes/users');
 const newsRoutes = require('./routes/news');
 const journalsRoutes = require('./routes/journals');
+const bookmarksRoutes = require('./routes/bookmarks');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,6 +21,7 @@ apiRouter.use('/auth', authRoutes);
 apiRouter.use('/users', usersRoutes);
 apiRouter.use('/news', newsRoutes);
 apiRouter.use('/journals', journalsRoutes);
+apiRouter.use('/bookmarks', bookmarksRoutes);
 app.use('/api', apiRouter);
 
 // Alamat yang tidak ada dibalas 404 dengan amplop respons yang sama (SRS 4.4).
