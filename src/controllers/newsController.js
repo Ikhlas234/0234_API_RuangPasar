@@ -156,4 +156,4 @@ async function hapus(req, res) {
   return sukses(res, 200, 'Berita berhasil dihapus');
 }
 
-module.exports = { daftar, detail, buat, ubah, hapus };
+module.exports = { daftar, detail, buat, ubah, hapus, formatKartu };
