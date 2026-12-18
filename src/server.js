@@ -1,5 +1,5 @@
 // Titik masuk backend RuangPasar: Express 4 di port 3000 dengan base URL /api.
-// Endpoint (30 endpoint SRS) dipasang ke apiRouter pada tahap-tahap berikutnya.
+// 30 endpoint SRS dipasang ke apiRouter, ditambah kanal WebSocket /ws (SRS 3.8).
 const express = require('express');
 const helmet = require('helmet');
 const { cekKoneksi } = require('./config/db');
@@ -11,6 +11,7 @@ const journalsRoutes = require('./routes/journals');
 const bookmarksRoutes = require('./routes/bookmarks');
 const dashboardRoutes = require('./routes/dashboard');
 const aiRoutes = require('./routes/ai');
+const { pasangWebSocket } = require('./realtime');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -41,7 +42,7 @@ app.use((err, req, res, next) => {
   return gagal(res, 500, 'Terjadi kesalahan pada server');
 });
 
-app.listen(PORT, async () => {
+const server = app.listen(PORT, async () => {
   console.log(`Server RuangPasar berjalan di http://localhost:${PORT}/api`);
   try {
     const info = await cekKoneksi();
@@ -50,3 +51,6 @@ app.listen(PORT, async () => {
     console.error(`Gagal tersambung ke database: ${err.message}`);
   }
 });
+
+// SRS 3.8: kanal WebSocket /ws pada server yang sama (ws://{host}:3000/ws).
+pasangWebSocket(server);

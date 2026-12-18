@@ -2,6 +2,7 @@
 const { pool } = require('../config/db');
 const { sukses, gagal } = require('../utils/respon');
 const { hitungMenitBaca, polaCari, kosongJadiNull, urutan } = require('../utils/konten');
+const { siarkan, ringkasanBerita } = require('../realtime');
 
 const TIDAK_ADA = 'Berita tidak ditemukan';
 
@@ -130,6 +131,7 @@ async function buat(req, res) {
     [...nilaiForm(req.body), req.user.id_user]
   );
   const berita = await ambilDetail(rows[0].id_news, req.user.id_user);
+  siarkan('news.created', ringkasanBerita(berita)); // REQ-76
   return sukses(res, 201, 'Berita berhasil dipublikasikan', berita);
 }
 
@@ -145,6 +147,7 @@ async function ubah(req, res) {
   );
   if (!rows[0]) return gagal(res, 404, TIDAK_ADA);
   const berita = await ambilDetail(rows[0].id_news, req.user.id_user);
+  siarkan('news.updated', ringkasanBerita(berita)); // REQ-76
   return sukses(res, 200, 'Berita berhasil diperbarui', berita);
 }
 
@@ -153,6 +156,7 @@ async function ubah(req, res) {
 async function hapus(req, res) {
   const { rowCount } = await pool.query('DELETE FROM news_articles WHERE id_news = $1', [req.params.id]);
   if (rowCount === 0) return gagal(res, 404, TIDAK_ADA);
+  siarkan('news.deleted', { id: Number(req.params.id) }); // REQ-76: hanya id
   return sukses(res, 200, 'Berita berhasil dihapus');
 }
 
