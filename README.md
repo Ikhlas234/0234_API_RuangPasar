@@ -41,7 +41,7 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | 3.2 | Manajemen Berita Pasar (Beranda & Jelajahi) | Backend selesai (5 endpoint /api/news: daftar, cari, filter, detail, tulis/ubah/hapus khusus ADMIN) dan GET /api/dashboard untuk Beranda |
 | 3.3 | Manajemen Jurnal Analisis & Intel Pasar | Backend selesai (5 endpoint /api/journals: daftar, cari, filter, detail, tulis/ubah/hapus khusus ADMIN, edisi Pagi/Siang/Sore) |
 | 3.4 | Koleksi Bookmark & Catatan Belajar | Backend selesai (5 endpoint /api/bookmarks: daftar, cari, detail, simpan, ubah catatan, hapus; data milik orang lain ditolak 403) |
-| 3.5 | Asisten Alya AI & Riwayat Analisis | Backend selesai (5 endpoint /api/ai/discussions: tanya, daftar, detail, ubah judul dan catatan, hapus); uji dengan Claude asli menyusul |
+| 3.5 | Asisten Alya AI & Riwayat Analisis | Backend selesai (5 endpoint /api/ai/discussions: tanya, daftar, detail, ubah judul dan catatan, hapus); sudah diuji dengan Claude asli |
 | 3.6 | Ringkasan File Lokal (.pdf / .txt) | Tidak di backend (penyimpanan lokal perangkat, dikerjakan di Mobile Repository) |
 | 3.7 | Profil Pengguna, Keamanan & Preferensi | Backend selesai (4 endpoint /api/users/me: lihat profil, ubah profil, ubah kata sandi, hapus akun); preferensi disimpan di perangkat (Mobile Repository) |
 | 3.8 | Pembaruan Konten Real-Time (WebSocket) | Backend selesai (kanal /ws dengan token, siaran event berita dan jurnal, ping 30 detik) |
