@@ -74,3 +74,9 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | Tambah endpoint Alya AI dan riwayat /ai/discussions (tanya, ringkas, daftar, detail, ubah, hapus) | [97c124c](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/97c124c) |
 | Tambah pembaruan konten real-time lewat WebSocket /ws | [6b3ae2d](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/6b3ae2d) |
 | Tambah koleksi Postman di folder docs | [19a4f2f](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/19a4f2f) |
+
+### Minggu 4 (21 – 27 Desember 2026)
+
+| Pekerjaan | Commit |
+|---|---|
+| Batasi data per halaman (limit) maksimal 50 di /news, /journals, dan /ai/discussions sesuai SRS 4.4 | [f82afa5](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f82afa5) |
