@@ -4,7 +4,7 @@ const { body } = require('express-validator');
 const { rateLimit } = require('express-rate-limit');
 const ai = require('../controllers/aiController');
 const { verifyJWT } = require('../middleware/auth');
-const { teks, teksQuery, cekIdAlamat, cekValidasi } = require('../middleware/validasi');
+const { teks, teksQuery, cekLimit, cekIdAlamat, cekValidasi } = require('../middleware/validasi');
 const { gagal, tangani } = require('../utils/respon');
 
 const router = express.Router();
@@ -48,7 +48,7 @@ function cekSatuKonteks(req, res, next) {
 const aturanDaftar = [
   teksQuery('q').trim(),
   teksQuery('page').isInt({ min: 1, max: 2147483647 }).withMessage('page harus bilangan bulat mulai 1'),
-  teksQuery('limit').isInt({ min: 1, max: 2147483647 }).withMessage('limit harus bilangan bulat mulai 1'),
+  cekLimit(),
 ];
 
 // REQ-53: title 3–120 karakter, personal_note 0–2000 karakter.

@@ -59,6 +59,15 @@ function teksOpsional(field, label) {
     .trim();
 }
 
+// SRS 4.4: limit bawaan 20, maksimal 50 item per halaman.
+const LIMIT_MAKS = 50;
+
+function cekLimit() {
+  return teksQuery('limit')
+    .isInt({ min: 1, max: LIMIT_MAKS })
+    .withMessage(`limit harus bilangan bulat 1 sampai ${LIMIT_MAKS}`);
+}
+
 // Parameter daftar yang sama untuk /news dan /journals (REQ-15, REQ-18, REQ-19, REQ-29, REQ-30).
 // Batas atas 2147483647 (INTEGER PostgreSQL) hanya supaya angka raksasa tidak membuat query error.
 function aturanDaftarKonten(kategori, pilihanSort) {
@@ -68,7 +77,7 @@ function aturanDaftarKonten(kategori, pilihanSort) {
     teksQuery('sort').isIn(pilihanSort).withMessage('sort harus terbaru, terlama, atau tersingkat'),
     teksQuery('since').isISO8601({ strict: true }).withMessage('since harus berupa waktu ISO 8601'),
     teksQuery('page').isInt({ min: 1, max: 2147483647 }).withMessage('page harus bilangan bulat mulai 1'),
-    teksQuery('limit').isInt({ min: 1, max: 2147483647 }).withMessage('limit harus bilangan bulat mulai 1'),
+    cekLimit(),
   ];
 }
 
@@ -99,6 +108,7 @@ module.exports = {
   cekNama,
   cekKataSandi,
   cekMinat,
+  cekLimit,
   aturanDaftarKonten,
   cekIdAlamat,
   cekValidasi,
