@@ -46,39 +46,37 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | 3.7 | Profil Pengguna, Keamanan & Preferensi | Backend selesai (4 endpoint /api/users/me: lihat profil, ubah profil, ubah kata sandi, hapus akun); preferensi disimpan di perangkat (Mobile Repository) |
 | 3.8 | Pembaruan Konten Real-Time (WebSocket) | Backend selesai (kanal /ws dengan token, siaran event berita dan jurnal, ping 30 detik) |
 
-## Progress Mingguan
+## Progress Mingguan (Weekly Progress)
 
-### Minggu 1 (30 November – 6 Desember 2026)
+Berikut linimasa pengembangan RuangPasar berdasarkan riwayat commit repository ini. Progres pasangannya ada di [0234_RuangPasar](https://github.com/Ikhlas234/0234_RuangPasar#progress-mingguan-weekly-progress).
 
-| Pekerjaan | Commit |
-|---|---|
-| Menambahkan README berisi deskripsi proyek dan status fitur | [e5d304d](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e5d304d) |
+### 📅 Minggu 1 (30 November – 6 Desember 2026)
 
-### Minggu 2 (7 – 13 Desember 2026)
+- **Inisialisasi Repository** ([`e5d304d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e5d304d)): README berisi deskripsi proyek dan status fitur.
+- **Pembaruan README** ([`56ef467`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/56ef467)): progres minggu 1.
 
-| Pekerjaan | Commit |
-|---|---|
-| Tambah skema database dan data awal (schema.sql dan seed.sql) | [e6815e4](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e6815e4) |
-| Tambah kerangka backend Express dan koneksi database PostgreSQL cloud | [205509b](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/205509b) |
-| Tambah autentikasi JWT (register, login, login Google, refresh, logout) dan otorisasi peran | [39a625b](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/39a625b) |
+### 📅 Minggu 2 (7 – 13 Desember 2026)
 
-### Minggu 3 (14 – 20 Desember 2026)
+- **Skema Database** ([`e6815e4`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e6815e4)): pembuatan tabel PostgreSQL di `schema.sql` dan data awal di `seed.sql`.
+- **Kerangka Backend** ([`205509b`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/205509b)): server Express, contoh konfigurasi `.env.example`, dan koneksi ke database cloud.
+- **Autentikasi & Otorisasi** ([`39a625b`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/39a625b)): register, login, login Google, refresh token, logout, serta pembatasan peran USER dan ADMIN dengan JWT.
+- **Pembaruan README** ([`365fad6`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/365fad6), [`860ff17`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/860ff17), [`03631f6`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/03631f6)): cara menjalankan backend, status fitur, dan progres minggu 2.
 
-| Pekerjaan | Commit |
-|---|---|
-| Tambah endpoint profil pengguna /users/me (lihat, ubah profil, ubah kata sandi, hapus akun) | [e3fe696](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e3fe696) |
-| Tambah endpoint berita pasar /news (daftar, pencarian, filter, detail, tulis/ubah/hapus khusus ADMIN) | [f48cde1](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f48cde1) |
-| Tambah endpoint jurnal analisis /journals (daftar, pencarian, filter, detail, tulis/ubah/hapus khusus ADMIN) | [9f452c4](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/9f452c4) |
-| Tambah endpoint koleksi bookmark /bookmarks (daftar, pencarian, detail, simpan, ubah catatan, hapus milik sendiri) | [bcce494](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/bcce494) |
-| Tambah endpoint dashboard /dashboard (jumlah berita dan jurnal hari ini, 5 berita terbaru) | [9ceb83c](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/9ceb83c) |
-| Tambah endpoint Alya AI dan riwayat /ai/discussions (tanya, ringkas, daftar, detail, ubah, hapus) | [97c124c](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/97c124c) |
-| Tambah pembaruan konten real-time lewat WebSocket /ws | [6b3ae2d](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/6b3ae2d) |
-| Tambah koleksi Postman di folder docs | [19a4f2f](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/19a4f2f) |
+### 📅 Minggu 3 (14 – 20 Desember 2026)
 
-### Minggu 4 (21 – 27 Desember 2026)
+- **Profil Pengguna** ([`e3fe696`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e3fe696)): endpoint `/users/me` untuk melihat profil, mengubah profil, mengubah kata sandi, dan menghapus akun.
+- **Berita Pasar** ([`f48cde1`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f48cde1)): endpoint `/news` untuk daftar, pencarian, filter, dan detail, serta tulis, ubah, dan hapus khusus ADMIN.
+- **Jurnal Analisis** ([`9f452c4`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/9f452c4)): endpoint `/journals` untuk daftar, pencarian, filter, dan detail, serta tulis, ubah, dan hapus khusus ADMIN.
+- **Koleksi Bookmark** ([`bcce494`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/bcce494)): endpoint `/bookmarks` untuk menyimpan konten, mencari, mengubah catatan, dan menghapus milik sendiri.
+- **Dashboard** ([`9ceb83c`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/9ceb83c)): endpoint `/dashboard` berisi jumlah berita dan jurnal hari ini serta 5 berita terbaru.
+- **Alya AI & Riwayat** ([`97c124c`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/97c124c)): endpoint `/ai/discussions` untuk bertanya, meringkas, melihat, mengubah, dan menghapus riwayat.
+- **Pembaruan Real-Time** ([`6b3ae2d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/6b3ae2d)): kanal WebSocket `/ws` yang menyiarkan perubahan berita dan jurnal.
+- **Koleksi Postman** ([`19a4f2f`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/19a4f2f)): dokumentasi dan pengujian API di folder `docs`.
+- **Pembaruan README** ([`4292912`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/4292912), [`843b614`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/843b614), [`06665e2`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/06665e2), [`3747a1c`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/3747a1c), [`5eaef64`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/5eaef64), [`b892d92`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/b892d92)): status fitur, dokumentasi API, dan progres minggu 3.
 
-| Pekerjaan | Commit |
-|---|---|
-| Batasi data per halaman (limit) maksimal 50 di /news, /journals, dan /ai/discussions sesuai SRS 4.4 | [f82afa5](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f82afa5) |
-| Lengkapi gambar 21 berita dan 10 jurnal pada data awal (seed.sql) | [58eb5d2](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/58eb5d2) |
-| Perbaiki pembaruan token saat jaringan terputus, dan server tetap menyala saat koneksi database putus | [dd66051](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/dd66051) |
+### 📅 Minggu 4 (21 – 27 Desember 2026)
+
+- **Batas Data per Halaman** ([`f82afa5`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f82afa5)): parameter `limit` paling banyak 50 di `/news`, `/journals`, dan `/ai/discussions` sesuai SRS 4.4.
+- **Gambar Data Awal** ([`58eb5d2`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/58eb5d2)): gambar untuk 21 berita dan 10 jurnal di `seed.sql`.
+- **Perbaikan Koneksi** ([`dd66051`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/dd66051)): pembaruan token tetap aman saat jaringan terputus, dan server tetap menyala saat koneksi database putus.
+- **Pembaruan README** ([`5275109`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/5275109), [`0cc3f1d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/0cc3f1d), [`ff7c56e`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/ff7c56e)): status Alya AI setelah diuji dengan Claude API, sumber gambar, dan progres minggu 4.
