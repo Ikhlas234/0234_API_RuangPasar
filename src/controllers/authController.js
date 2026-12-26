@@ -146,11 +146,24 @@ async function refresh(req, res) {
 
   // Rotasi: hash lama diganti hash baru dalam satu query. Kalau hash lama tidak cocok
   // (token sudah pernah dipakai atau sudah logout), tidak ada baris yang berubah dan dibalas 401.
+  // Rotasi baru disimpan (COMMIT) bila aplikasi masih menunggu balasan. Kalau sambungannya sudah
+  // putus karena jaringan lambat, rotasi dibatalkan supaya token lama masih berlaku dan pengguna
+  // tidak dikeluarkan dari sesinya.
   const baru = buatPasanganToken({ id_user: isi.sub, role: isi.role });
-  const { rowCount } = await pool.query(
-    'UPDATE users SET refresh_token_hash = $1 WHERE id_user = $2 AND refresh_token_hash = $3',
-    [baru.refresh_token_hash, isi.sub, hashToken(lama)]
-  );
+  const klien = await pool.connect();
+  let rowCount;
+  try {
+    await klien.query('BEGIN');
+    ({ rowCount } = await klien.query(
+      'UPDATE users SET refresh_token_hash = $1 WHERE id_user = $2 AND refresh_token_hash = $3',
+      [baru.refresh_token_hash, isi.sub, hashToken(lama)]
+    ));
+    await klien.query(req.socket.destroyed ? 'ROLLBACK' : 'COMMIT');
+    klien.release();
+  } catch (err) {
+    klien.release(err); // koneksi yang bermasalah dibuang, transaksinya otomatis batal
+    throw err;
+  }
   if (rowCount === 0) {
     return gagal(res, 401, 'Refresh token tidak valid atau sudah dipakai');
   }
