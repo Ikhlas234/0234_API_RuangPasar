@@ -11,7 +11,7 @@ Backend REST API Express.js dengan basis data PostgreSQL untuk aplikasi Android 
 
 Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 
-1. Jalankan `schema.sql`, lalu `seed.sql`, di SQL editor database (cukup sekali).
+1. Jalankan `schema.sql`, lalu `seed.sql`, di SQL editor database (cukup sekali). Isinya akun demo, 21 berita, dan 10 jurnal bergambar dari [Unsplash](https://unsplash.com/license).
 2. Pasang library:
    ```
    npm install
@@ -80,3 +80,5 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 | Pekerjaan | Commit |
 |---|---|
 | Batasi data per halaman (limit) maksimal 50 di /news, /journals, dan /ai/discussions sesuai SRS 4.4 | [f82afa5](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f82afa5) |
+| Lengkapi gambar 21 berita dan 10 jurnal pada data awal (seed.sql) | [58eb5d2](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/58eb5d2) |
+| Perbaiki pembaruan token saat jaringan terputus, dan server tetap menyala saat koneksi database putus | [dd66051](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/dd66051) |
