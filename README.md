@@ -50,6 +50,10 @@ Kebutuhan: Node.js 20 dan database PostgreSQL 16 cloud (misalnya Neon).
 
 Berikut linimasa pengembangan RuangPasar berdasarkan riwayat commit repository ini. Progres pasangannya ada di [0234_RuangPasar](https://github.com/Ikhlas234/0234_RuangPasar#progress-mingguan-weekly-progress).
 
+### 📅 Pertemuan 9 – 11 (sebelum 30 November 2026)
+
+- **Penyusunan SRS**: SRS RuangPasar versi 0.1 diajukan untuk direviu pada 27 November 2026, tercatat di Revision History [dokumen SRS](https://github.com/Ikhlas234/0234_RuangPasar/blob/main/docs/RuangPasar_SRS_0234.pdf). Belum ada commit karena repository dibuat pada 4 Desember 2026.
+
 ### 📅 Minggu 1 / Pertemuan 12 (30 November – 6 Desember 2026)
 
 - **Inisialisasi Repository** ([`e5d304d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/e5d304d)): README berisi deskripsi proyek dan status fitur.
@@ -79,4 +83,4 @@ Berikut linimasa pengembangan RuangPasar berdasarkan riwayat commit repository i
 - **Batas Data per Halaman** ([`f82afa5`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/f82afa5)): parameter `limit` paling banyak 50 di `/news`, `/journals`, dan `/ai/discussions` sesuai SRS 4.4.
 - **Gambar Data Awal** ([`58eb5d2`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/58eb5d2)): gambar untuk 21 berita dan 10 jurnal di `seed.sql`.
 - **Perbaikan Koneksi** ([`dd66051`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/dd66051)): pembaruan token tetap aman saat jaringan terputus, dan server tetap menyala saat koneksi database putus.
-- **Pembaruan README** ([`5275109`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/5275109), [`0cc3f1d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/0cc3f1d), [`ff7c56e`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/ff7c56e)): status Alya AI setelah diuji dengan Claude API, sumber gambar, dan progres minggu 4.
+- **Pembaruan README** ([`5275109`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/5275109), [`0cc3f1d`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/0cc3f1d), [`ff7c56e`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/ff7c56e), [`d765bdf`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/d765bdf), [`30b12b8`](https://github.com/Ikhlas234/0234_API_RuangPasar/commit/30b12b8)): status Alya AI setelah diuji dengan Claude API, sumber gambar, dan progres minggu 4.
